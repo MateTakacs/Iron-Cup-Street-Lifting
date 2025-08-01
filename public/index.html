@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="./index.js"></script>
+    <title>Iron cup</title>
+</head>
+<body>
+    <video autoplay muted loop><source src="./src/video/IRONCUP.mp4" type="video/mp4"></video>
+    <div id="OLDAL1">
+        <div class="parent" style="overflow: hidden;">
+            <div class="div1 animate__animated animate__backInDown animate__delay-1s" id="cim"> IronCup Street Lifting Verseny app. </div>
+            <div class="div2 animate__animated animate__backInLeft animate__delay-2s" id="reg"> <Button class="gomb" onclick="regisztralas()"><xd>Versenyzők regisztrálása.</xd></Button></div>
+            <div class="div3 animate__animated animate__backInUp animate__delay-3s" id="list"> <button id="katt" class="gomb" onclick="lista()"><xd>Regisztrált versenyzők listája.</xd></button></div>
+            <div class="div4 animate__animated animate__backInRight animate__delay-4s" id="verseny"> <button class="gomb" onclick="verseny()"><xd>Verseny inditása.</xd><span id="biztiose"></button></div>
+            <div class="div5 animate__animated animate__backInLeft animate__delay-2s" id="fullscreen"> <Button class="gomb" onclick="fullscreen()"><xd id="mod">Teljes képernyős mód.</xd></Button></div>
+        </div>
+    </div>
+    <div id="OLDAL2">
+        <div class="regcont">
+            <div class="items1 animate__animated animate__zoomInDown"> Versenyzők regisztrálása</div>
+            <div class="items2"></div>
+            <div class="items3"></div>
+            <div class="items4"></div>
+            <div class="items5"></div>
+            <div class="items6"></div>
+            <div class="items7 animate__animated animate__zoomIn"><div class="group"><input id="nev" type="text" required><span class="highlight"></span><span class="bar"></span><label>Név:</label></div></div>
+            <div class="items8 animate__animated animate__zoomIn"><div class="group"><input id="szuldatum" type="date" required><span class="highlight"></span><span class="bar"></span></div></div>
+            <div class="items9 animate__animated animate__zoomIn"><div class="group"> <select name="nem" id="nem"><option value="ferfi">Férfi</option><option value="no">Nő</option><option value="egyeb">Egyéb</option></select></div></div>
+            <div class="items10 animate__animated animate__zoomIn"><div class="group"><input id="email" type="email" required><span class="highlight"></span><span class="bar"></span><label>Versenyző e-mail címe: </label></div></div>
+            <div class="items11 animate__animated animate__zoomIn"><div class="group"><input id="lakcim" type="text" required><span class="highlight"></span><span class="bar"></span><label>Lakcím: </label></div></div>
+            <div class="items12 animate__animated animate__zoomIn"><div class="group"><select name="polomeret" id="polom"><option value="xs">XS</option><option value="s">S</option><option value="m">M</option><option value="l">L</option><option value="xl">XL</option><option value="xxl">XXL</option><option value="xxxl">XXXL</option></select></div></div>
+            <div class="items13 animate__animated animate__zoomIn"><div class="group"><input id="testsuly" type="number" required><span class="highlight"></span><span class="bar"></span><label>Versenyző testsúlya: </label></div></div>
+            <div class="items14 animate__animated animate__zoomIn"><div class="group"> <select name="sulycsoport" id="sulycsoport"><option value="ferfi66kg">Férfi 66Kg -59.01-66.00</option><option value="ferfi74kg">Férfi 74Kg 66.01-74.00</option><option value="ferfi83kg">Férfi 83Kg 74.01-83.00</option><option value="ferfi93kg">Férfi 93Kg 83.01-93.00</option><option value="ferfi105kg">Férfi 105Kg 93.01-105.00-</option><option value="noi57kg">Női 57Kg -52.01-57.00</option><option value="noi63kg">Női 63Kg 57.01-63.00</option><option value="noi69kg">Női 69Kg 63.01-69.00</option><option value="noi76kg">Női 76Kg 69.01-76.00</option><option value="noi84kg">Női 84Kg 72.01-84.00-</option></select></div></div>
+            <div class="items15 animate__animated animate__zoomIn"><div class="group"><input id="huzodzkodas" type="number" required><span class="highlight"></span><span class="bar"></span><label>Húzódzkodás kezdősúly: </label></div></div>
+            <div class="items16 animate__animated animate__zoomIn"><div class="group"><input id="lyukmagassag" type="number" required><span class="highlight"></span><span class="bar"></span><label>Lyukmagassag: </label></div></div>
+            <div class="items17 animate__animated animate__zoomIn"><div class="group"><input id="tolodzkodas" type="number" required><span class="highlight"></span><span class="bar"></span><label>Tolódzkodás kezősúly: </label></div></div>
+            <div class="items18 animate__animated animate__zoomIn"><div class="group"><button id="backbutton" onclick="back()">Vissza</button></div></div>
+            <div class="items19 animate__animated animate__zoomIn"><div class="group"><button id="savebutton" onclick="save()">Mentés</button></div></div>
+            <div class="items20 animate__animated animate__zoomIn"><div class="group" id="valasz"></div></div>
+            <div class="items21 animate__animated animate__zoomIn"><div class="group"><input id="guggolas" type="text" required><span class="highlight"></span><span class="bar"></span><label>Guggolás kezdősúly: </label></div></div>
+        </div>
+    </div>
+    <div id="OLDAL3">
+        <div class="rvcont">
+            <div class="item1 animate__animated animate__bounceInRight"><h1>IronCup regisztrált versenyzők listája.</h1> </div>
+            <div class="item2 animate__animated animate__bounceInRight"><div class="group"><button id="backbutton" onclick="back()">Vissza</button></div></div>
+            <div class="item3 animate__animated animate__bounceInRight">
+                <p>Férfi 66Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ferfi66kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="item4 animate__animated animate__bounceInRight"><p>Férfi 74Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ferfi74kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item5 animate__animated animate__bounceInRight"><p>Férfi 83Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ferfi83kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="item6 animate__animated animate__bounceInRight"><p>Férfi 93Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ferfi93kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item7 animate__animated animate__bounceInRight"><p>Férfi 105Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ferfi105kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item8 animate__animated animate__bounceInRight"><p>Női 57Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noi57kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item9 animate__animated animate__bounceInRight"><p>Női 63Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noi63kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item10 animate__animated animate__bounceInRight"><p>Női 69Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noi69kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item11 animate__animated animate__bounceInRight"><p>Férfi 76Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noi76kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item12 animate__animated animate__bounceInRight"><p>Férfi 84Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Azonositó</th>
+                            <th>Név</th>
+                            <th>Kor</th>
+                            <th>Nem</th>
+                            <th>E-mail</th>
+                            <th>Lakcím</th>
+                            <th>Póló méret</th>
+                            <th>Testsúly</th>
+                            <th>Húzódzkodás</th>
+                            <th>Tolódzkodás</th>
+                            <th>Guggolás</th>
+                            <th>Villa magasság</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noi84kg"> 
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+        </div>
+    </div>
+    <div id="OLDAL4">
+        <div class="vresz">
+            <div class="vritem1 animate__animated animate__rotateInDownLeft">
+                               Súlycsoport: <br> <button class="vrgomb" id="ferfi66kg" value="ferfi66kg" onclick="tablatolt(event)">Férfi 66-kg</button>
+                                            <button class="vrgomb" id="ferfi74kg" value="ferfi74kg" onclick="tablatolt(event)">Férfi 74-kg</button>    
+                                            <button class="vrgomb" id="ferfi83kg" value="ferfi83kg" onclick="tablatolt(event)">Férfi 83-kg</button>  
+                                            <button class="vrgomb" id="ferfi93kg" value="ferfi93kg" onclick="tablatolt(event)">Férfi 93-kg</button>   
+                                            <button class="vrgomb" id="ferfi105kg" value="ferfi105kg" onclick="tablatolt(event)">Férfi 105-kg</button>   
+                                            <button class="vrgomb" id="noi57kg" value="noi57kg" onclick="tablatolt(event)">Női 57-kg</button>   
+                                            <button class="vrgomb" id="noi63kg" value="noi63kg" onclick="tablatolt(event)">Női 63-kg</button>
+                                            <button class="vrgomb" id="noi69kg" value="noi69kg" onclick="tablatolt(event)">Női 69-kg</button>
+                                            <button class="vrgomb" id="noi76kg" value="noi76kg" onclick="tablatolt(event)">Női 76-kg</button>
+                                            <button class="vrgomb" id="noi84kg" value="noi84kg" onclick="tablatolt(event)">Női 84-kg</button>
+                                        </div>
+            <div class="vritem2"> Versenyzők: <div id="vrversenyzok" style="overflow-x:auto;"></div></div>
+            <div class="vritem3"> <h1>Verseny</h1></div>
+
+            <div class="vritem4" style="overflow: hidden;">Nézők táblázata: <br>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="f66">
+                                    <button class="vrgomb" id="nezettablaf66" value="ferfi66kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf66" value="ferfi66kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf66" value="ferfi66kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="f74">
+                                    <button class="vrgomb" id="nezettablaf74" value="ferfi74kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf74" value="ferfi74kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf74" value="ferfi74kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="f83">
+                                    <button class="vrgomb" id="nezettablaf83" value="ferfi83kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf83" value="ferfi83kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf83" value="ferfi83kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="f93">
+                                    <button class="vrgomb" id="nezettablaf93" value="ferfi93kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf93" value="ferfi93kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf93" value="ferfi93kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="f105">
+                                    <button class="vrgomb" id="nezettablaf105" value="ferfi105kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf105" value="ferfi105kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablaf105" value="ferfi105kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="n57">
+                                    <button class="vrgomb" id="nezettablan57" value="noi57kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan57" value="noi57kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan57" value="noi57kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="n63">
+                                    <button class="vrgomb" id="nezettablan63" value="noi63kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan63" value="noi63kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan63" value="noi63kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="n69">
+                                    <button class="vrgomb" id="nezettablan69" value="noi69kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan69" value="noi69kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan69" value="noi69kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="n76">
+                                    <button class="vrgomb" id="nezettablan76" value="noi76kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan76" value="noi76kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan76" value="noi76kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+                                    <div class=" animate__animated animate__rotateInDownRight" id="n84">
+                                    <button class="vrgomb" id="nezettablan84" value="noi84kg" onclick="nezettabla(event)">Húzódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan84" value="noi84kg" onclick="nezettabla(event)">Tolódzkodás</button>
+                                    <button class="vrgomb" id="nezettablan84" value="noi84kg" onclick="nezettabla(event)">Guggolás</button>
+                                    <button class="vrgomb" id="osszesitett" value="osszesitett" onclick="osszesitett()">Összesített</button>
+                                    </div>
+            </div>
+            <div class="vritem5"> <div id="szvalasz"></div> </div>
+            <div class="vritem6"> <div class="group"><button id="backbutton" onclick="back()">kilépés</button></div></div>
+        </div>
+    </div>
+    <div id="OLDAL5">
+        <div class="rvcont">
+            <div class="item1 animate__animated animate__bounceInRight"><h1>IronCup Összesített táblázat</h1> </div>
+            <div class="item2 animate__animated animate__bounceInRight"><div class="group"><button id="backbutton" onclick="back()">Vissza</button></div></div>
+            <div class="item3 animate__animated animate__bounceInRight">
+                <p>Férfi 66Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oferfi66kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="item4 animate__animated animate__bounceInRight"><p>Férfi 74Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oferfi74kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item5 animate__animated animate__bounceInRight"><p>Férfi 83Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oferfi83kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="item6 animate__animated animate__bounceInRight"><p>Férfi 93Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oferfi93kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item7 animate__animated animate__bounceInRight"><p>Férfi 105Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="oferfi105kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item8 animate__animated animate__bounceInRight"><p>Női 57Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="onoi57kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item9 animate__animated animate__bounceInRight"><p>Női 63Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="onoi63kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item10 animate__animated animate__bounceInRight"><p>Női 69Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="onoi69kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item11 animate__animated animate__bounceInRight"><p>Férfi 76Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="onoi76kg">
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+            <div class="item12 animate__animated animate__bounceInRight"><p>Férfi 84Kg</p>
+                <table style="overflow-x:auto;">
+                    <thead>
+                        <tr>
+                            <th>Név</th>
+                            <th>BestPull</th>
+                            <th>BestDip</th>
+                            <th>BestSquat</th>
+                            <th>Score</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="onoi84kg"> 
+                        <!-- ide jönnek az adatok-->
+                    </tbody>
+                </table></div>
+        </div>
+    </div>
+
+</body>
+</html>
